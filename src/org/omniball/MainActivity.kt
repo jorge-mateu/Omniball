@@ -1,4 +1,4 @@
-package org.bolaflotante
+package org.omniball
 
 import android.app.Activity
 import android.content.Intent

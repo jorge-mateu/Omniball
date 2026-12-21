@@ -1,7 +1,7 @@
 # Entry points named in AndroidManifest.xml.
--keep class org.bolaflotante.MainActivity
--keep class org.bolaflotante.BallService
--keep class org.bolaflotante.BootReceiver
+-keep class org.omniball.MainActivity
+-keep class org.omniball.BallService
+-keep class org.omniball.BootReceiver
 -dontobfuscate
 -dontwarn kotlin.**
 -dontwarn org.jetbrains.annotations.**

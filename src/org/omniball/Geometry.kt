@@ -1,4 +1,4 @@
-package org.bolaflotante
+package org.omniball
 
 // Pure layout arithmetic, free of Android types so test/GeometryTest.kt runs on a plain JVM.
 

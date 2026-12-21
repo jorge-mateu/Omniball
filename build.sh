@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds build/bolaflotante.apk with the Android SDK tools and a Kotlin compiler (no Gradle).
+# Builds build/Omniball.apk with the Android SDK tools and a Kotlin compiler (no Gradle).
 set -eu
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
 BT="$SDK/build-tools/${BUILD_TOOLS:-36.0.0}"
@@ -21,10 +21,10 @@ kotlinc() {
 }
 
 # Self-check of the pure layout arithmetic, on the host JVM.
-kotlinc -cp "$STDLIB" -d build/test src/org/bolaflotante/Geometry.kt test/GeometryTest.kt
-java -cp "build/test:$STDLIB" org.bolaflotante.GeometryTestKt
+kotlinc -cp "$STDLIB" -d build/test src/org/omniball/Geometry.kt test/GeometryTest.kt
+java -cp "build/test:$STDLIB" org.omniball.GeometryTestKt
 
-kotlinc -cp "$JAR:$STDLIB" -d build/classes src/org/bolaflotante/*.kt
+kotlinc -cp "$JAR:$STDLIB" -d build/classes src/org/omniball/*.kt
 # R8 instead of d8: it drops the unused part of the Kotlin standard library.
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 24 --lib "$JAR" \
     --pg-conf proguard.pro --output build $(find build/classes -name '*.class') "$STDLIB"
@@ -34,7 +34,7 @@ java -cp "$BT/lib/d8.jar" com.android.tools.r8.R8 --release --min-api 24 --lib "
 # Self-signed key, generated once and kept out of the repo (see .gitignore).
 [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android \
     -keypass android -alias bola -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=bolaflotante"
+    -dname "CN=omniball"
 "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
-    --out build/bolaflotante.apk build/aligned.apk
-echo "OK build/bolaflotante.apk"
+    --out build/Omniball.apk build/aligned.apk
+echo "OK build/Omniball.apk"

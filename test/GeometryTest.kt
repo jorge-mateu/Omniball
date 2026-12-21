@@ -1,4 +1,4 @@
-package org.bolaflotante
+package org.omniball
 
 // Plain-JVM self-check, run by build.sh. No test framework: the build has no Gradle.
 fun main() {
