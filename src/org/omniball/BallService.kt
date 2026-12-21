@@ -40,6 +40,7 @@ private const val STROKE_FRAC = .07f
 // rate: unthrottled moves queue up as a trail and the ball arrives long after the finger.
 // shortcut: guessed for the EPD106 panel, retune if the drag still trails or feels too jumpy.
 private const val MOVE_INTERVAL_MS = 120L
+private const val REFRESH_DELAY_MS = 150L
 
 // Circles sit 8dp apart and 4dp inside the dock outline. Dock corner radius = circle radius +
 // padding, so the outline runs concentric to them.
@@ -175,8 +176,10 @@ class BallService : Service() {
         addButton(Glyph.BACK, "Atrás") { sendBroadcast(Intent(ACTION_BACK)) }
         addButton(Glyph.HOME, "Inicio") { goHome() }
         addButton(Glyph.REFRESH, "Refrescar pantalla") {
-            setOpen(false) // first, so the repaint also wipes the dock's ghost
-            sendBroadcast(Intent(ACTION_REFRESH))
+            // Closing the dock takes a frame or two; a repaint sent at once could keep its ghost.
+            // shortcut: the delay is a guess for the EPD106 panel, raise it if a ghost remains.
+            setOpen(false)
+            ball?.postDelayed({ sendBroadcast(Intent(ACTION_REFRESH)) }, REFRESH_DELAY_MS)
         }
         addButton(Glyph.CLEAN, "Limpiar memoria") { clearMemory() }
     }
@@ -199,8 +202,17 @@ class BallService : Service() {
             syncBall()
             val n = dock.childCount
             val dockHeight = n * circle + (n - 1) * gap + 2 * pad
-            dockLp.x = (ballLp.x - pad).coerceIn(0, area.width() - circle - 2 * pad)
-            dockLp.y = dockTop(ballLp.y, circle, dockHeight, gap, area.height())
+            val dockWidth = circle + 2 * pad
+            val maxY = area.height() - dockHeight
+            val y = dockTop(ballLp.y, circle, dockHeight, gap, area.height())
+            if (y in 0..maxY) {
+                dockLp.x = (ballLp.x - pad).coerceIn(0, area.width() - dockWidth)
+                dockLp.y = y
+            } else { // a short (landscape) screen: beside the ball, or the dock would cover it
+                val leftHalf = ballLp.x + circle / 2 < area.width() / 2
+                dockLp.x = if (leftHalf) ballLp.x + circle + gap else ballLp.x - gap - dockWidth
+                dockLp.y = (ballLp.y + (circle - dockHeight) / 2).coerceIn(0, maxOf(0, maxY))
+            }
             wm.addView(dock, dockLp)
         } else {
             wm.removeView(dock)

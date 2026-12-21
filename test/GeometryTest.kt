@@ -6,12 +6,13 @@ fun main() {
     check(nextSize(44) == 52 && nextSize(52) == 64 && nextSize(64) == 44)
     check(nextSize(7) == 44)
 
-    // 960 px tall: the dock (245 px) goes below a high ball and above a low one, on screen.
-    check(dockTop(100, 69, 245, 11, 960) == 100 + 69 + 11)
-    check(dockTop(800, 69, 245, 11, 960) == 800 - 11 - 245)
-    for (top in 0..960 - 69) {
-        val y = dockTop(top, 69, 245, 11, 960)
-        check(y >= 0 && y + 245 <= 960) { "dock off screen for ball at $top" }
+    // The EPD106 in portrait, largest ball: 984 px usable, 85 px ball, 395 px four-button dock.
+    // The dock goes below a high ball and above a low one, and stays on screen.
+    check(dockTop(100, 85, 395, 11, 984) == 100 + 85 + 11)
+    check(dockTop(800, 85, 395, 11, 984) == 800 - 11 - 395)
+    for (top in 0..984 - 85) {
+        val y = dockTop(top, 85, 395, 11, 984)
+        check(y >= 0 && y + 395 <= 984) { "dock off screen for ball at $top" }
     }
     println("GeometryTest OK")
 }
