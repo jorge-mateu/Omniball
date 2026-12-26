@@ -10,7 +10,11 @@ el menú, así que en tinta electrónica no parpadea ni se desplaza.
 ## Lo que depende del firmware
 
 - **Atrás**: broadcast `com.mogu.back_key`, que atiende SystemUI.
-- **Refrescar**: broadcast `android.eink.force.refresh`, el que usa el panel de SystemUI.
+- **Refrescar**: broadcast `android.eink.force.refresh`, el mismo que envía el panel de SystemUI.
+  Visto con `dumpsys activity broadcasts` (26-12-2026, bola 0.2): su único receptor registrado
+  está en el proceso de Squid Launcher (compilación de sistema, uid 1000), no en SystemUI. El
+  código de Squid Launcher no registra ninguno, así que lo pone el firmware. Sin comprobar: si el
+  botón funciona en un lector sin Squid Launcher de sistema.
 - **Limpiar** no usa el broadcast `com.mogu.clear_mem` de la original: ese hace que SystemUI fuerce
   la detención de todas las apps salvo una lista fija (teclado y lanzador incluidos), y mataría
   también a esta bola. Se llama a `killBackgroundProcesses` para cada app instalada.
