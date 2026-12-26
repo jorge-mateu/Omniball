@@ -17,6 +17,7 @@
 - **A menu of icons**: tap the ball and the menu opens next to it, below a ball in the upper half
   of the screen and above one in the lower half. Tap outside to close it.
 - **Double tap** the ball to go straight to the home screen.
+- **Long press** the ball to hide it; open Omniball from the launcher to bring it back.
 - **Three sizes**: open the app while the ball is showing to step through small, medium and large.
 - **Starts with the device**, once the overlay permission is granted.
 

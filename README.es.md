@@ -18,6 +18,7 @@
 - **Un menú de iconos**: toca la bola y el menú se abre a su lado, debajo si la bola está en la
   mitad superior de la pantalla y encima si está en la inferior. Se cierra al tocar fuera.
 - **Doble toque** en la bola para ir directo a la pantalla de inicio.
+- **Mantén pulsada** la bola para ocultarla; abre Omniball desde el lanzador para que vuelva.
 - **Tres tamaños**: abre la app con la bola en pantalla para pasar de pequeña a mediana y a grande.
 - **Arranca con el dispositivo**, una vez concedido el permiso para mostrarse sobre otras apps.
 

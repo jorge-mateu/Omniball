@@ -238,7 +238,7 @@ class BallService : Service() {
         Toast.makeText(this, "Memoria limpiada", Toast.LENGTH_SHORT).show()
     }
 
-    /** Drag moves the ball, a tap toggles the dock, a double tap goes home. */
+    /** Drag moves the ball, a tap toggles the dock, a double tap goes home, a long press hides it. */
     private inner class DragOrTap : View.OnTouchListener {
         private val slop = ViewConfiguration.get(this@BallService).scaledTouchSlop
         private var downX = 0f
@@ -247,8 +247,13 @@ class BallService : Service() {
         private var startY = 0
         private var dragging = false
         private var lastMove = 0L
+        private var longPress: Runnable? = null
 
         override fun onTouch(v: View, e: MotionEvent): Boolean {
+            if (ball !== v) return true // the rest of the touch that hid the ball
+            if (e.action != MotionEvent.ACTION_DOWN && e.action != MotionEvent.ACTION_MOVE) {
+                longPress?.let(v::removeCallbacks)
+            }
             when (e.action) {
                 MotionEvent.ACTION_DOWN -> {
                     syncBall()
@@ -257,12 +262,19 @@ class BallService : Service() {
                     startX = ballLp.x
                     startY = ballLp.y
                     dragging = false
+                    longPress = Runnable {
+                        if (ball !== v) return@Runnable // rebuilt (rotation) while held
+                        // Opening the app from the launcher brings the ball back.
+                        Toast.makeText(this@BallService, "Bola oculta", Toast.LENGTH_SHORT).show()
+                        stopSelf()
+                    }.also { v.postDelayed(it, ViewConfiguration.getLongPressTimeout().toLong()) }
                 }
                 MotionEvent.ACTION_MOVE -> {
                     val dx = e.rawX - downX
                     val dy = e.rawY - downY
                     if (!dragging && abs(dx) < slop && abs(dy) < slop) return true
                     if (!dragging) cancelPendingTap(v) // or it would open the dock mid-drag
+                    longPress?.let(v::removeCallbacks)
                     dragging = true
                     setOpen(false)
                     if (e.eventTime - lastMove >= MOVE_INTERVAL_MS) follow(v, e)
