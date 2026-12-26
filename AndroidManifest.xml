@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.omniball"
-    android:versionCode="1"
-    android:versionName="0.1">
+    android:versionCode="2"
+    android:versionName="0.2">
 
     <!-- shortcut: targetSdk 25 lets the boot receiver start a plain background service
          (no foreground notification); raise it only together with startForegroundService. -->
