@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-26",
+  "commit": "42193d9",
+  "mode": "build",
+  "command": "sh build.sh",
+  "full_build_s": [9.81, 9.01, 9.35],
+  "full_build_median_s": 9.35,
+  "stages_s": {
+    "aapt2_compile_link": 0.08,
+    "kotlinc_geometry_test": 2.21,
+    "geometry_test_run": 0.05,
+    "kotlinc_app": 4.11,
+    "r8": 2.60,
+    "zip_zipalign": 0.01,
+    "apksigner": 0.29
+  },
+  "apk_bytes": 20966,
+  "dex_bytes": 19960
+}
